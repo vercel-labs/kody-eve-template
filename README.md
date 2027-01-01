@@ -20,19 +20,11 @@ A signed Resend webhook proves delivery, not permission to use shared Linear and
 
 Automatic PR-open summaries are also disabled pending an isolated read-only agent and a bounded publisher. Authorized maintainers can request summaries through @Kody mentions on `DIGEST_REPO`. Configure that repository only for maintainers you trust with this installation's shared GitHub, Linear, and Resend authority; GitHub permission is not per-user Linear consent.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?project-name=kody-eve-template&repository-name=kody-eve-template&repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fkody-eve-template&env=RESEND_API_KEY,RESEND_WEBHOOK_SECRET,RESEND_FROM_ADDRESS,DIGEST_REPO,DIGEST_EMAIL&envDescription=Resend%20API%20key%20%2B%20inbound%20webhook%20secret%2C%20a%20verified%20sender%20address%2C%20and%20the%20digest%20repo%2Frecipient.&connect=%5B%7B%22type%22%3A%22github%22%2C%22env%22%3A%22GITHUB_CONNECTOR%22%2C%22triggers%22%3Atrue%2C%22triggerPath%22%3A%22%2Feve%2Fv1%2Fgithub%22%7D%2C%7B%22type%22%3A%22linear%22%2C%22env%22%3A%22LINEAR_CONNECTOR%22%2C%22triggers%22%3Atrue%2C%22triggerPath%22%3A%22%2Feve%2Fv1%2Flinear%22%7D%5D&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?project-name=kody-eve-template&repository-name=kody-eve-template&repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fkody-eve-template&env=RESEND_API_KEY,RESEND_FROM_ADDRESS,DIGEST_REPO,DIGEST_EMAIL&envDescription=Resend%20API%20key%2C%20a%20verified%20sender%20address%2C%20and%20the%20digest%20repo%2Frecipient.&connect=%5B%7B%22type%22%3A%22github%22%2C%22env%22%3A%22GITHUB_CONNECTOR%22%2C%22triggers%22%3Atrue%2C%22triggerPath%22%3A%22%2Feve%2Fv1%2Fgithub%22%7D%2C%7B%22type%22%3A%22linear%22%2C%22env%22%3A%22LINEAR_CONNECTOR%22%2C%22triggers%22%3Atrue%2C%22triggerPath%22%3A%22%2Feve%2Fv1%2Flinear%22%7D%5D&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
 
-The button deploys the upstream repository, not this secured copy. Its provisioning includes:
+The button clones this repository, connects GitHub and Linear to their respective webhook routes, and creates a private Vercel Blob store for preferences. Enter your Resend API key, verified sender address, repository (`owner/repo`), and digest recipient when prompted. Leave inbound email delivery disabled.
 
-- a **GitHub** connector (sets `GITHUB_CONNECTOR`, with the trigger pointed at `/eve/v1/github`),
-- a **Linear** connector (sets `LINEAR_CONNECTOR`, with the trigger pointed at `/eve/v1/linear`),
-- a **Vercel Blob** store for the preference tools,
-- an **Upstash Redis** store (sets `REDIS_URL`) for the email channel's thread state,
-- prompts for the Resend API key, webhook secret, sender address, and digest repo and recipient.
-
-The button still targets the upstream template, not this imported copy. Deploy this copy with `eve deploy` to use these security defaults. Its inbound email route rejects all requests; do not configure an inbound webhook. Redis and the inbound webhook secret provisioned by the upstream button are not needed by this copy.
-
-To set things up by hand instead, deploy with `eve deploy` (it wraps `vercel deploy --prod`; the raw command cannot auto-detect the eve framework) and provision the integrations first:
+For manual setup, configure the following integrations and environment variables before running `eve deploy`.
 
 ### GitHub and Linear connectors
 
