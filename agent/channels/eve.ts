@@ -13,10 +13,8 @@ const localDevAuth = localDev();
  * `principal_required`. This shim defers the trust decision to `localDev()` — returning `null`
  * for anything it would reject, so it never affects production — and only upgrades the resolved
  * principal to a user. Drop it if you don't exercise user-scoped tools from the dev TUI.
- *
- * eve serves agent info (`GET /eve/v1/info`, `eve remote info`) only to operator principals, and
- * a `user` principal is not one, so the shim also returns `allowAgentInfo: true` to keep the
- * access `localDev()` grants on its own. The flag applies to the current request only.
+ * The request-local `allowAgentInfo` grant preserves access to `GET /eve/v1/info`, which
+ * otherwise rejects user principals.
  */
 const localDevUser: EveAuthFn = async (request) => {
   const local = await localDevAuth(request);

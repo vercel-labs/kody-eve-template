@@ -1,5 +1,10 @@
-allowBuilds:
-  esbuild: true
+virtualStoreType: project
+
+permissions:
+  esbuild:
+    build: true
+overrides:
+  "zod@>=4.0.0 <4.6.6": "4.6.7"
 minimumReleaseAgeExclude:
   - "@chat-adapter/*"
   - "@ai-sdk/*"
@@ -9,3 +14,4 @@ minimumReleaseAgeExclude:
   - chat
   - eve
   - workflow
+  - nitro@3.0.26123000
